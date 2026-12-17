@@ -53,7 +53,18 @@ input{font:inherit;padding:14px;border-radius:12px;border:0;font-size:18px;width
 <div class="wrap">
 
   <!-- BANNER AD: paste your Adsterra/Monetag banner code inside this div -->
-  <div class="ad" id="ad-banner">Banner ad space</div>
+  <div class="ad" id="ad-banner">
+    <script>
+      atOptions = {
+        'key' : '2bc92ce57cbab73868e4e4e706666dda',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/2bc92ce57cbab73868e4e4e706666dda"></script>
+  </div>
 
   <!-- HOME -->
   <section class="screen on" id="home">
@@ -105,7 +116,7 @@ input{font:inherit;padding:14px;border-radius:12px;border:0;font-size:18px;width
   <section class="screen" id="adscreen">
     <h2 class="center">Ad break</h2>
     <!-- INTERSTITIAL / NATIVE AD: paste your ad code inside this div -->
-    <div class="ad" id="adbox">Ad space</div>
+    <div class="ad" id="adbox">Loading ad...</div>
     <button class="main" id="adBtn" disabled>Wait 5</button>
   </section>
 
@@ -352,8 +363,18 @@ function showBoard(from){
   show("board");
 }
 
+function loadNative(){
+  const box=$("adbox");
+  box.innerHTML='<div id="container-7b3544ae61eaafc197a52a21f1e71d94"></div>';
+  const sc=document.createElement("script");
+  sc.async=true;
+  sc.setAttribute("data-cfasync","false");
+  sc.src="https://bicea.org/21/7b3544ae61eaafc197a52a21f1e71d94";
+  box.appendChild(sc);
+}
 function adBreak(done){
   show("adscreen");
+  loadNative();
   let s=5;const b=$("adBtn");
   b.disabled=true;b.textContent="Wait "+s;
   const iv=setInterval(()=>{
